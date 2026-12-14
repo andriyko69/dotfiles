@@ -1,0 +1,121 @@
+@define-color bg        #132218;
+@define-color bg-alt    #1b2e22;
+@define-color border    #3a5243;
+@define-color fg        #d8e2dc;
+@define-color fg-hi     #edf5f0;
+@define-color mint      #74c69d;
+@define-color green     #52b788;
+@define-color coral     #e06c75;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.notification-row {
+  outline: none;
+  margin: 4px 8px;
+}
+
+.notification {
+  background: @bg;
+  border: 2px solid @mint;
+  padding: 0px;
+}
+
+.notification.critical {
+  border-color: @coral;
+}
+
+.notification-content {
+  padding: 10px 12px;
+  background: @bg;
+}
+
+.summary {
+  font-weight: bold;
+  color: @fg-hi;
+}
+
+.time {
+  font-size: 11px;
+  color: @mint;
+  margin-right: 16px;
+}
+
+.body {
+  color: @fg;
+  margin-top: 4px;
+}
+
+.close-button {
+  background: @bg-alt;
+  color: @fg;
+  border: 1px solid @border;
+  margin: 6px;
+  padding: 0px 4px;
+}
+
+.close-button:hover {
+  background: @coral;
+  color: @bg;
+  border-color: @coral;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg-alt;
+}
+
+/* Control Center */
+.control-center {
+  background: rgba(19, 34, 24, 0.95);
+  border: 2px solid @mint;
+  padding: 10px;
+}
+
+.control-center .notification {
+  background: @bg-alt;
+  border: 1px solid @border;
+}
+
+.widget-title {
+  color: @fg-hi;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.widget-title > button {
+  background: @bg-alt;
+  color: @fg;
+  border: 1px solid @border;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: @coral;
+  color: @bg;
+  border-color: @coral;
+}
+
+.widget-dnd {
+  color: @fg;
+  margin-bottom: 8px;
+}
+
+.widget-dnd > switch {
+  background: @bg-alt;
+  border: 1px solid @border;
+}
+
+.widget-dnd > switch:checked {
+  background: @mint;
+  border-color: @mint;
+}
+
+.widget-dnd > switch slider {
+  background: @fg-hi;
+}

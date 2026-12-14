@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+thumbnail_dir="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/thumbnails"
+cliphist_list="$(cliphist list)"
+
+if [ -z "$cliphist_list" ]; then
+  fuzzel -d --prompt-only "Clipboard is empty"
+  exit 0
+fi
+
+mkdir -p "$thumbnail_dir"
+
+item="$(printf '%s\n' "$cliphist_list" | gawk -v dir="$thumbnail_dir" '
+  /^[0-9]+\t\[\[ binary data .* (png|jpg|jpeg|bmp|webp|gif) / {
+    match($0, /^([0-9]+)\t\[\[ binary data .* (png|jpg|jpeg|bmp|webp|gif) /, m)
+    id = m[1]
+    ext = m[2]
+    file = dir "/" id "." ext
+    if (system("[ -f \"" file "\" ]") != 0) {
+      system("printf %s " id " | cliphist decode > \"" file "\"")
+    }
+    print $0 "\0icon\x1f" file
+    next
+  }
+  { print }
+' | fuzzel -d --placeholder "Search clipboard..." --counter --no-sort --with-nth 2)"
+
+[ -n "$item" ] && printf '%s\n' "$item" | cliphist decode | wl-copy

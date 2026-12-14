@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Vesktop
+Comment=Custom Discord desktop client
+Exec=/home/andriyko69/.local/bin/vesktop --ozone-platform-hint=auto %U
+Icon=/home/andriyko69/.local/opt/vesktop/vesktop.png
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;
+StartupWMClass=vesktop

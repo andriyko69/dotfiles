@@ -1,0 +1,102 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: #d8e2dc;
+  background-color: #1b2e22;
+  padding: 0px 10px;
+  margin: 0px;
+  border-radius: 0px;
+}
+
+#bar {
+  background-color: #132218;
+  margin: 0px;
+  padding: 0px;
+}
+
+#bar.sel {
+  background-color: #132218;
+}
+
+/* Tags (per monitor) */
+#tags {
+  padding: 0px 10px;
+  margin: 0px;
+}
+
+#tags.active {
+  background-color: #74c69d;
+  color: #132218;
+}
+
+#tags.occupied {
+  background-color: #3a5243;
+  color: #edf5f0;
+}
+
+#tags.empty {
+  background-color: #132218;
+  color: #3a5243;
+}
+
+#tags.urgent {
+  background-color: #eb838b;
+  color: #132218;
+}
+
+/* Right-side info modules (flush, no gaps) */
+#cpu {
+  background-color: #1b2e22;
+  color: #d8e2dc;
+}
+
+#mem {
+  background-color: #1b2e22;
+  color: #d8e2dc;
+}
+
+#keyboardlayout {
+  background-color: #1b2e22;
+  color: #e5c07b;
+}
+
+#volume {
+  background-color: #1b2e22;
+  color: #d8e2dc;
+}
+
+#volume.muted {
+  background-color: #1b2e22;
+  color: #e06c75;
+}
+
+#network {
+  background-color: #1b2e22;
+  color: #d8e2dc;
+}
+
+#network.connected,
+#network.ethernet,
+#network.wifi {
+  background-color: #1b2e22;
+  color: #d8e2dc;
+}
+
+#network.disconnected {
+  background-color: #1b2e22;
+  color: #e06c75;
+}
+
+#clock {
+  background-color: #1b2e22;
+  color: #edf5f0;
+}
+
+/* Logout button (last) */
+#custom-power {
+  background-color: #e06c75;
+  color: #132218;
+  padding: 0px 12px;
+  margin: 0px;
+}
