@@ -25,6 +25,18 @@ bindkey '^[[1;5D' backward-word
 # Minimal forest/mint prompt
 PROMPT='%F{10}%n@%m%f %F{14}%~%f %F{10}$%f '
 
+export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border=sharp \
+  --color=bg+:#1b2e22,bg:#132218,spinner:#74c69d,hl:#74c69d \
+  --color=fg:#d8e2dc,header:#74c69d,info:#52b788,pointer:#74c69d \
+  --color=marker:#74c69d,fg+:#edf5f0,prompt:#74c69d,hl+:#74c69d,border:#3a5243"
+
+source <(fzf --zsh)
+
+eval "$(zoxide init zsh)"
+
 # Fish-like autosuggestions & syntax highlighting
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
